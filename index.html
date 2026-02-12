@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Forever Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+  background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb199,#ff0844,#ff6a88);
+  background-size:400% 400%;
+  animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:25px;
+  width:420px;
+  box-shadow:0 0 60px rgba(255,255,255,0.4);
+}
+
+h1{font-size:2.2em;}
+p{font-size:1.2em;min-height:80px;}
+
+button{
+  padding:12px 25px;
+  font-size:1.1em;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  position:absolute;
+}
+
+#nextBtn{
+  position:relative;
+  background:white;
+  color:#ff4f7a;
+  margin-top:20px;
+}
+
+.buttons{
+  margin-top:30px;
+  position:relative;
+  height:100px;
+}
+
+#yesBtn{
+  background:white;
+  color:#ff4f7a;
+  left:45%;
+}
+
+#yesBtn:hover{
+  transform:scale(1.5);
+}
+
+#noBtn{
+  background:black;
+  color:white;
+  left:10%;
+}
+
+/* Floating Love */
+.floating{
+  position:absolute;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* FLYING BUBU DUDU */
+.bubuDudu{
+  position:absolute;
+  font-size:70px;
+  animation:fly 18s linear infinite;
+}
+
+@keyframes fly{
+  0%{left:-10%; top:70%;}
+  25%{top:30%;}
+  50%{left:110%; top:50%;}
+  75%{top:20%;}
+  100%{left:-10%; top:70%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src=""music.mp3"" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="title">Hey My Luvvv my Babyyyy ❤️</h1>
+  <p id="text">I have something very special for you 🥰</p>
+
+  <button id="nextBtn" onclick="nextSlide()">Come on shona lets fall in deep luvvv 💕</button>
+
+  <div id="question" style="display:none;">
+    <h2>Vaiduuu will you be my Forever Valentine? 💍❤️</h2>
+    <div class="buttons">
+      <button id="yesBtn" onclick="yes()">YESSSS 😍💘</button>
+      <button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+    </div>
+  </div>
+</div>
+
+<!-- Flying Romantic Bubu Dudu -->
+<div class="bubuDudu">🐻💞🐻</div>
+
+<script>
+
+let step=0;
+let musicStarted=false;
+
+const slides=[
+{
+title:"My dear princess from Miles Apart 🌍💞",
+text:"Distance only makes my heart luvvvv you deeper every single day yrr babyy🥹❤️"
+},
+{
+title:"My Safe Place maza baal 🐻💕",
+text:"Even through a screen, your smile reaches my soul 😘✨"
+},
+{
+title:"Every Lifetime yrr babyyy💫",
+text:"In every universe, I'd still find you and choose you again forever 💖"
+},
+{
+title:"One Important Question shona💍",
+text:"And now… my heart wants to ask you something magical 🥰"
+}
+];
+
+function nextSlide(){
+
+  if(!musicStarted){
+    document.getElementById("bgMusic").play().catch(()=>{});
+    musicStarted=true;
+  }
+
+  if(step < slides.length){
+    document.getElementById("title").innerText=slides[step].title;
+    document.getElementById("text").innerText=slides[step].text;
+    step++;
+    createLove();
+  } else {
+    document.getElementById("nextBtn").style.display="none";
+    document.getElementById("question").style.display="block";
+  }
+}
+
+function createLove(){
+  const symbols=["💖","💕","💘","✨","🥰","😘","🌸"];
+  const el=document.createElement("div");
+  el.className="floating";
+  el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(20+Math.random()*30)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+setInterval(createLove,500);
+
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  btn.style.left=Math.random()*300+"px";
+  btn.style.top=Math.random()*70+"px";
+}
+
+function yes(){
+  document.body.innerHTML=`
+  <div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ff0844,#ff6a88);background-size:400% 400%;animation:gradientBG 12s ease infinite;">
+    <h1 style="font-size:3em;">Babuuu you SAID YESSSSSS ayeeehyeeeee mazi princess😭💖</h1>
+    <p style="font-size:1.5em;max-width:600px;">
+      You are my forever, my always, my everything 🥹❤️<br>
+      Across every mile, every lifetime, every universe 🌍💞<br>
+      I choose you. Again. And again. And again. 💖
+    </p>
+    <div style="font-size:90px;">🐻💞🐻💖🌸✨</div>
+  </div>`;
+
+  setInterval(showerLove,300);
+}
+
+function showerLove(){
+  const symbols=["💖","🌸","💐","💕","💘","✨","🥰"];
+  const el=document.createElement("div");
+  el.className="floating";
+  el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(25+Math.random()*35)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+</script>
+
+</body>
+</html>
